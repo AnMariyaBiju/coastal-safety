@@ -1,0 +1,23 @@
+{
+  "dashboard": {
+    "title": "Fisherman Portal",
+    "dashboard": "Dashboard",
+    "voyage": "Voyage Tracking",
+    "map": "Coastal Map",
+    "coastal_ai": "Coastal Intelligence",
+    "zones": "Safety Zones",
+    "sales": "Fish Sales",
+    "orders": "Orders",
+    "guide": "Tour Guide",
+    "sos": "Emergency SOS",
+    "incidents": "Incidents",
+    "profile": "My Profile"
+  },
+  "profile": {
+    "fullName": "Full Name",
+    "phone": "Phone Number",
+    "address": "Address",
+    "location": "Location",
+    "preferredBeach": "Preferred Beach"
+  }
+}

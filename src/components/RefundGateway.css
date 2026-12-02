@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+.rgx-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  font-family: 'Outfit', sans-serif;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.rgx-bg-geo {
+  position: absolute;
+  border-radius: 4px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+.rgx-geo1 {
+  width: 200px; height: 200px;
+  background: #10b981;
+  top: 0; right: 0;
+  clip-path: polygon(100% 0, 0 0, 100% 100%);
+}
+.rgx-geo2 {
+  width: 180px; height: 180px;
+  background: #0ea5e9;
+  bottom: 0; left: 0;
+  clip-path: polygon(0 100%, 0 0, 100% 100%);
+}
+
+.rgx-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 0 20px;
+}
+
+.rgx-top-icon {
+  position: relative;
+  width: 90px; height: 90px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 10px;
+  color: #10b981;
+}
+.rgx-top-icon-success { color: #10b981; }
+
+.rgx-icon-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  opacity: 0.2;
+  animation: rgx-ring-pulse 3s ease-in-out infinite;
+}
+.rgx-ring-outer { width: 90px; height: 90px; }
+.rgx-ring-inner { width: 66px; height: 66px; animation-delay: 0.5s; }
+
+@keyframes rgx-ring-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.2; }
+  50% { transform: scale(1.1); opacity: 0.1; }
+}
+
+.rgx-top-check { width: 44px; height: 44px; z-index: 2; filter: drop-shadow(0 0 10px #10b981); }
+.rgx-tick-idle { stroke-dasharray: 48; stroke-dashoffset: 0; opacity: 0.4; }
+.rgx-tick-draw {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: rgx-draw 0.6s 0.2s ease forwards;
+}
+@keyframes rgx-draw { to { stroke-dashoffset: 0; } }
+
+.rgx-proc-spinner {
+  width: 40px; height: 40px;
+  border: 4px solid rgba(16, 185, 129, 0.1);
+  border-top-color: #10b981;
+  border-radius: 50%;
+  animation: rgx-spin 0.8s linear infinite;
+  filter: drop-shadow(0 0 10px #10b981);
+}
+@keyframes rgx-spin { to { transform: rotate(360deg); } }
+
+.rgx-secure-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #64748b;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.rgx-card {
+  width: 100%;
+  background: white;
+  border-radius: 28px;
+  padding: 30px 24px 24px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: rgx-slide-up 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes rgx-slide-up {
+  from { transform: translateY(60px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.rgx-amount-section { text-align: center; }
+.rgx-big-amount {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -2px;
+}
+.rgx-amount-sub { font-size: 0.85rem; color: #64748b; margin-top: 5px; }
+.rgx-order-row { margin-top: 10px; padding: 5px 12px; background: #f1f5f9; border-radius: 20px; display: inline-block; font-size: 0.75rem; color: #475569; font-weight: 700; }
+
+.rgx-stepbar { display: flex; align-items: center; justify-content: center; padding: 5px 0; }
+.rgx-step-node { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.rgx-step-circle { width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 900; color: white; transition: 0.4s; }
+.rgx-step-node.wait .rgx-step-circle { background: #e2e8f0; }
+.rgx-step-node.active .rgx-step-circle { background: #0ea5e9; box-shadow: 0 0 10px rgba(14, 165, 233, 0.4); }
+.rgx-step-node.done .rgx-step-circle { background: #10b981; }
+.rgx-step-label { font-size: 0.6rem; font-weight: 700; color: #64748b; }
+.rgx-step-line { flex: 1; height: 2px; background: #e2e8f0; margin-bottom: 18px; }
+.rgx-step-line.done { background: #10b981; }
+
+.rgx-action-label { text-align: center; font-size: 0.8rem; font-weight: 600; color: #94a3b8; }
+.rgx-pay-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: none;
+  border-radius: 16px;
+  padding: 18px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+}
+.rgx-pay-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(16, 185, 129, 0.4); }
+.rgx-ghost { background: none; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; color: #64748b; font-weight: 600; cursor: pointer; }
+
+.rgx-processing-section { display: flex; flex-direction: column; align-items: center; gap: 15px; padding: 10px 0; }
+.rgx-proc-rings { position: relative; width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; }
+.rgx-pr { position: absolute; border-radius: 50%; border: 3px solid transparent; }
+.rgx-pr1 { width: 70px; height: 70px; border-top-color: #10b981; animation: rgx-spin 1s linear infinite; }
+.rgx-pr2 { width: 50px; height: 50px; border-top-color: #0ea5e9; animation: rgx-spin 0.7s linear infinite reverse; }
+.rgx-pr3 { width: 30px; height: 30px; border-top-color: #f59e0b; animation: rgx-spin 1.4s linear infinite; }
+.rgx-proc-label { color: #0f172a; font-weight: 800; font-size: 1.1rem; }
+.rgx-proc-sub { color: #64748b; font-size: 0.85rem; text-align: center; }
+.rgx-do-not { text-align: center; font-size: 0.75rem; color: #94a3b8; }
+
+.rgx-success-section { text-align: center; }
+.rgx-success-title { color: #10b981; font-weight: 900; font-size: 1.6rem; margin-bottom: 5px; }
+.rgx-success-sub { color: #64748b; font-size: 0.9rem; margin-bottom: 15px; }
+.rgx-receipt { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.rgx-rcpt-row { display: flex; justify-content: space-between; font-size: 0.85rem; }
+.rgx-rcpt-row span { color: #64748b; font-weight: 600; }
+.rgx-rcpt-row strong { color: #0f172a; font-weight: 800; }
+.rgx-pid { color: #0ea5e9 !important; font-family: monospace; }
+.rgx-ok { color: #10b981 !important; }
+
+.rgx-cd-bar { width: 100%; height: 4px; background: #e2e8f0; border-radius: 10px; overflow: hidden; }
+.rgx-cd-fill { height: 100%; background: #10b981; width: 100%; animation: rgx-cd 5s linear forwards; }
+@keyframes rgx-cd { from { width: 100%; } to { width: 0%; } }
+.rgx-cd-note { text-align: center; font-size: 0.75rem; color: #94a3b8; margin: 0; }

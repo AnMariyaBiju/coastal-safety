@@ -1,0 +1,485 @@
+.kerala-map-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.map-header {
+  text-align: center;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.map-header h2 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.map-header p {
+  font-size: 1.2em;
+  opacity: 0.9;
+  margin: 0;
+}
+
+.map-wrapper {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.kerala-map {
+  width: 100%;
+  height: 600px;
+  border-radius: 12px;
+  border: 2px solid #2d5a2d;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+/* Popup Styling */
+.beach-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.beach-popup .leaflet-popup-content {
+  margin: 0;
+  width: 250px !important;
+}
+
+.popup-content {
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.popup-title {
+  margin: 0;
+  padding: 15px 15px 5px 15px;
+  color: #2d5a2d;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.popup-district {
+  margin: 0;
+  padding: 0 15px 10px 15px;
+  color: #666;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.popup-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.popup-desc {
+  margin: 0;
+  padding: 12px 15px;
+  color: #444;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.popup-actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px 15px 15px 15px;
+  background: #f8f9fa;
+}
+
+.popup-btn {
+  flex: 1;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.website-btn {
+  background: #1a73e8;
+  color: white;
+}
+
+.website-btn:hover {
+  background: #1557b0;
+  transform: translateY(-1px);
+}
+
+.safety-btn {
+  background: #2d5a2d;
+  color: white;
+}
+
+.safety-btn:hover {
+  background: #1e3d1e;
+  transform: translateY(-1px);
+}
+
+.safety-btn.loading {
+  background: #888;
+  cursor: not-allowed;
+}
+
+/* Prediction Result Styling */
+.prediction-result {
+  margin: 10px 15px;
+  padding: 12px;
+  border-radius: 10px;
+  border-left: 5px solid #ccc;
+  background: #fdfdfd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.prediction-result.safe {
+  background: #e6fced;
+  border-left-color: #28a745;
+}
+
+.prediction-result.moderate {
+  background: #fff8e6;
+  border-left-color: #ffc107;
+}
+
+.prediction-result.dangerous {
+  background: #fce8e6;
+  border-left-color: #dc3545;
+}
+
+.prediction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.prediction-header h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.safe .status-badge {
+  background: #28a745;
+  color: white;
+}
+
+.moderate .status-badge {
+  background: #ffc107;
+  color: #333;
+}
+
+.dangerous .status-badge {
+  background: #dc3545;
+  color: white;
+}
+
+.prediction-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.detail-label {
+  color: #666;
+}
+
+.detail-value {
+  font-weight: 600;
+  color: #333;
+}
+
+.prediction-source {
+  margin: 8px 0 0 0;
+  font-size: 0.75rem;
+  color: #999;
+  font-style: italic;
+  text-align: right;
+}
+
+/* Spinner */
+.spinner-small {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.map-legend {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.map-legend h4 {
+  margin: 0 0 15px 0;
+  color: #2d5a2d;
+  font-size: 1.2em;
+}
+
+.legend-items {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.marker-icon {
+  font-size: 20px;
+}
+
+.tracked-boat-marker {
+  background: transparent !important;
+  border: none !important;
+  filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.8));
+  animation: trackedPulse 2s infinite;
+}
+
+@keyframes trackedPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.selected-indicator {
+  width: 12px;
+  height: 12px;
+  background: #ff6b6b;
+  border-radius: 50%;
+  border: 2px solid #ff5252;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .kerala-map-container {
+    padding: 15px;
+    margin: 10px;
+  }
+
+  .map-header h2 {
+    font-size: 2em;
+  }
+
+  .kerala-map {
+    height: 400px;
+  }
+
+  .beach-label {
+    font-size: 10px;
+    min-width: 80px;
+  }
+
+  .beach-name {
+    font-size: 11px;
+  }
+
+  .beach-district {
+    font-size: 9px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .legend-items {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .beach-marker {
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+
+  .beach-label {
+    font-size: 12px;
+    min-width: 110px;
+  }
+
+  .beach-name {
+    font-size: 13px;
+  }
+
+  .beach-district {
+    font-size: 11px;
+  }
+}
+
+/* Beach Images Carousel */
+.beach-images {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+  overflow-x: auto;
+  padding: 10px 0;
+}
+
+.beach-images img {
+  width: 200px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.beach-images img:hover {
+  transform: scale(1.05);
+}
+
+/* Enhanced Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.predict-btn,
+.maps-btn {
+  flex: 1;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.predict-btn {
+  background: #1a73e8;
+  color: white;
+}
+
+.predict-btn:hover {
+  background: #1557b0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+}
+
+.maps-btn {
+  background: #34a853;
+  color: white;
+}
+
+.maps-btn:hover {
+  background: #2d8e47;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 168, 83, 0.3);
+}
+
+/* Beach Tooltip Styling */
+.beach-tooltip {
+  background: white !important;
+  border: 1.5px solid #2d5a2d !important;
+  border-radius: 8px !important;
+  padding: 6px 12px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+  opacity: 1 !important;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+/* Very compact style for "Show All" mode */
+.beach-tooltip.permanent-style {
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  border: 1px solid #2d5a2d !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+  opacity: 0.8 !important;
+  background: white !important;
+  pointer-events: none;
+}
+
+.permanent-style .tooltip-name {
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+}
+
+.tooltip-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.tooltip-name {
+  color: #2d5a2d;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  display: block;
+  white-space: nowrap;
+}
+
+.tooltip-district {
+  color: #666;
+  font-weight: 500;
+  font-size: 0.8rem;
+  display: block;
+}
+
+.beach-tooltip.leaflet-tooltip-top::before {
+  border-top-color: #2d5a2d !important;
+}

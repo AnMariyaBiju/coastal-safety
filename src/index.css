@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Ocean-inspired Color Palette */
+  --primary-deep-blue: #003B5C;
+  --primary-aqua: #00B4D8;
+  --primary-light-aqua: #CAF0F8;
+  --secondary-sand: #F5F2E6;
+  --white: #FFFFFF;
+  --text-dark: #1A2530;
+  --text-muted: #5D7285;
+  --bg-color: #F8FBFC;
+  
+  /* Gradients */
+  --gradient-ocean: linear-gradient(135deg, #00B4D8 0%, #003B5C 100%);
+  --gradient-wave: linear-gradient(180deg, #CAF0F8 0%, #FFFFFF 100%);
+  --gradient-sand: linear-gradient(120deg, #F5F2E6, #FFFFFF);
+  
+  /* Elements */
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-bg-dark: rgba(0, 59, 92, 0.8);
+  --glass-border-dark: rgba(255, 255, 255, 0.15);
+  
+  /* Shadows */
+  --shadow-soft: 0 10px 30px rgba(0, 59, 92, 0.08);
+  --shadow-hover: 0 15px 35px rgba(0, 180, 216, 0.25);
+  --shadow-card: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  color: var(--primary-deep-blue);
+}
+
+p, span, div, input, button, select {
+  font-family: 'Inter', sans-serif;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
